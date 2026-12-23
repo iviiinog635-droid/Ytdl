@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Descargas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Descargas</h1>
+        <div id="account" hidden>
+          <span id="worker" class="worker"></span>
+          <button id="logout" class="quiet" type="button">Salir</button>
+        </div>
+      </header>
+
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <form id="login" hidden>
+        <label>Correo <input name="email" type="email" autocomplete="username" required /></label>
+        <label>Contraseña <input name="password" type="password" autocomplete="current-password" required /></label>
+        <button type="submit">Entrar</button>
+      </form>
+
+      <div id="app" hidden>
+        <form id="create">
+          <label>Enlace del video
+            <input name="url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…" required />
+          </label>
+          <label>Formato
+            <select name="format">
+              <option value="mp4_1080">Video, hasta 1080p</option>
+              <option value="mp4_720">Video, hasta 720p</option>
+              <option value="mp4_480">Video, hasta 480p</option>
+              <option value="m4a">Audio M4A</option>
+              <option value="mp3">Audio MP3</option>
+            </select>
+          </label>
+          <label class="check">
+            <input name="rights" type="checkbox" required />
+            El video es mío o tengo permiso para descargarlo
+          </label>
+          <button type="submit">Descargar</button>
+        </form>
+        <section aria-labelledby="list-title">
+          <h2 id="list-title">Historial</h2>
+          <p id="empty">Todavía no hay descargas. Pega un enlace para empezar.</p>
+          <ul id="jobs"></ul>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
